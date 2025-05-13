@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile - DesignGen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --bg: linear-gradient(135deg, #c3ecf5, #e2d1f9);
+      --sidebar-bg: rgba(255, 255, 255, 0.25);
+      --text: #333333;
+      --text-muted: #666666;
+      --border: rgba(255,255,255,0.3);
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-header-bg: rgba(108, 99, 255, 0.1);
+      --input-bg: #ffffff;
+      --danger: #ff5252;
+      --radius: 16px;
+      --transition: 0.3s ease;
+      --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.15);
+      --shadow-strong: 0 12px 45px rgba(0,0,0,0.2);
+    }
+
+    .dark-mode {
+      --primary: #8b81ff;
+      --bg: linear-gradient(135deg, #1a1a2e, #16213e);
+      --sidebar-bg: rgba(26, 26, 46, 0.7);
+      --text: #e6e6e6;
+      --text-muted: #a0a0a0;
+      --border: rgba(255,255,255,0.1);
+      --card-bg: rgba(40, 44, 52, 0.85);
+      --card-header-bg: rgba(108, 99, 255, 0.2);
+      --input-bg: #2c2c3a;
+      --danger: #ff6b6b;
+      --shadow-light: 0 4px 15px rgba(0,0,0,0.2);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.25);
+      --shadow-strong: 0 12px 45px rgba(0,0,0,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.5s ease;
+    }
+
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      padding: 30px 20px;
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-light);
+      backdrop-filter: blur(14px);
+      transition: background 0.5s ease, border-color 0.5s ease;
+      z-index: 10;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 40px;
+      color: var(--primary);
+    }
+
+    .sidebar a {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-light);
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      margin-left: 240px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 25px;
+    }
+
+    .profile-section {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .designs-section {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .stats-section {
+      grid-column: span 12;
+      margin-top: 30px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-light);
+      transition: var(--transition), background-color 0.5s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-medium);
+    }
+
+    .card-header {
+      padding: 20px 25px;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 18px;
+      transition: color 0.5s ease;
+      border-bottom: 1px solid rgba(108, 99, 255, 0.1);
+    }
+
+    .card-body {
+      padding: 25px;
+    }
+
+    .profile-card {
+      text-align: center;
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: var(--shadow-light);
+      margin: 0 auto 20px;
+      object-fit: cover;
+    }
+
+    .profile-name {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .profile-email {
+      color: var(--text-muted);
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #574b90;
+      box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(108, 99, 255, 0.1);
+    }
+
+    .btn-danger {
+      background-color: rgba(255, 82, 82, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(255, 82, 82, 0.2);
+    }
+
+    .btn-danger:hover {
+      background-color: rgba(255, 82, 82, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: var(--radius);
+      font-size: 15px;
+      transition: var(--transition);
+      background-color: var(--input-bg);
+      color: var(--text);
+    }
+
+    .dark-mode input[type="text"],
+    .dark-mode input[type="email"],
+    .dark-mode input[type="password"],
+    .dark-mode input[type="file"] {
+      border-color: #3a3a4a;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 25px;
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-light);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .recent-design-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .recent-design-item {
+      padding: 15px;
+      background-color: rgba(108, 99, 255, 0.05);
+      border-radius: var(--radius);
+      transition: all 0.3s ease;
+      border-left: 3px solid var(--primary);
+    }
+
+    .recent-design-item:hover {
+      background-color: rgba(108, 99, 255, 0.1);
+      transform: translateX(2px);
+    }
+
+    .recent-design-title {
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .recent-design-date {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .no-designs {
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .profile-section, .designs-section, .stats-section {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        height: auto;
+      }
+
+      .main {
+        padding: 20px;
+        margin-left: 0;
+      }
+      
+      .content-grid {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="{% if settings and settings.dark_mode %}dark-mode{% endif %}">
+  <div class="dashboard">
+    <div class="sidebar">
+      <h2>DesignGen</h2>
+      <a href="/">Dashboard</a>
+      <a href="/my-designs">My Designs</a>
+      <a href="/profile" class="active">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+      <div class="content-grid">
+        <!-- Profile Section -->
+        <div class="profile-section">
+          <div class="card profile-card">
+            <div class="card-header">Profile</div>
+            <div class="card-body">
+              <img src="{{ profile_pic_url }}" alt="Profile" class="profile-image">
+              <div class="profile-name">{{ user.display_name }}</div>
+              <div class="profile-email">{{ user.email }}</div>
+              <div class="profile-actions">
+                <a href="#" class="btn btn-outline" onclick="toggleEditProfile()">Edit Profile</a>
+                <a href="#" class="btn btn-outline" onclick="toggleChangePassword()">Change Password</a>
+                <a href="/delete-account" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete your account? This will permanently remove all your data and cannot be undone.')">Delete Account</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Designs Section -->
+        <div class="designs-section">
+          <div class="card">
+            <div class="card-header">Recent Designs</div>
+            <div class="card-body">
+              {% if stats.recent_designs %}
+              <div class="recent-design-list">
+                {% for design in stats.recent_designs %}
+                <div class="recent-design-item">
+                  <div class="recent-design-title">{{ design.room_type | title }} ({{ design.theme | title }})</div>
+                  <div class="recent-design-date">{{ design.date }}</div>
+                </div>
+                {% endfor %}
+              </div>
+              {% else %}
+              <div class="no-designs">
+                <p>No designs created yet.</p>
+                <a href="/" class="btn btn-outline" style="display: inline-block; margin-top: 15px;">Create Your First Design</a>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-section">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">{{ stats.total_designs }}</div>
+              <div class="stat-label">Total Designs</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ stats.this_month }}</div>
+              <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ stats.favorite_room }}</div>
+              <div class="stat-label">Favorite Room</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ stats.favorite_theme }}</div>
+              <div class="stat-label">Favorite Theme</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Profile Form -->
+        <div class="profile-section" id="edit-profile-form" style="display: none;">
+          <div class="card">
+            <div class="card-header">Edit Profile</div>
+            <div class="card-body">
+              <form action="/update-profile" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                  <label for="display_name">Display Name</label>
+                  <input type="text" id="display_name" name="display_name" value="{{ user.display_name }}">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" value="{{ user.email }}">
+                </div>
+                <div class="form-group">
+                  <label for="profile_pic">Profile Picture</label>
+                  <input type="file" id="profile_pic" name="profile_pic" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Change Password Form -->
+        <div class="profile-section" id="change-password-form" style="display: none;">
+          <div class="card">
+            <div class="card-header">Change Password</div>
+            <div class="card-body">
+              <form action="/update-password" method="POST">
+                <div class="form-group">
+                  <label for="current_password">Current Password</label>
+                  <input type="password" id="current_password" name="current_password" required>
+                </div>
+                <div class="form-group">
+                  <label for="new_password">New Password</label>
+                  <input type="password" id="new_password" name="new_password" required>
+                </div>
+                <div class="form-group">
+                  <label for="confirm_password">Confirm New Password</label>
+                  <input type="password" id="confirm_password" name="confirm_password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleEditProfile() {
+      const form = document.getElementById('edit-profile-form');
+      const passwordForm = document.getElementById('change-password-form');
+      
+      if (form.style.display === 'none') {
+        form.style.display = 'block';
+        passwordForm.style.display = 'none';
+      } else {
+        form.style.display = 'none';
+      }
+    }
+    
+    function toggleChangePassword() {
+      const form = document.getElementById('change-password-form');
+      const profileForm = document.getElementById('edit-profile-form');
+      
+      if (form.style.display === 'none') {
+        form.style.display = 'block';
+        profileForm.style.display = 'none';
+      } else {
+        form.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html> 

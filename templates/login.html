@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Log In - DesignGen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --bg: linear-gradient(135deg, #c3ecf5, #e2d1f9);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text: #333333;
+            --text-muted: #666666;
+            --input-bg: #ffffff;
+            --radius: 16px;
+            --transition: 0.3s ease;
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+            --shadow-medium: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .dark-mode {
+            --primary: #8b81ff;
+            --bg: linear-gradient(135deg, #1a1a2e, #16213e);
+            --card-bg: rgba(40, 44, 52, 0.85);
+            --text: #e6e6e6;
+            --text-muted: #a0a0a0;
+            --input-bg: #2c2c3a;
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.2);
+            --shadow-medium: 0 8px 30px rgba(0,0,0,0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease;
+        }
+
+        .auth-container {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .auth-card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-light), var(--shadow-medium);
+            backdrop-filter: blur(10px);
+            transition: background-color 0.5s ease;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .auth-header p {
+            color: var(--text-muted);
+            font-size: 15px;
+            transition: color 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text);
+            transition: color 0.5s ease;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(0,0,0,0.1);
+            background-color: var(--input-bg);
+            color: var(--text);
+            transition: border-color 0.3s ease, background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .dark-mode .form-group input {
+            border-color: #3a3a4a;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #574b90;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: color 0.5s ease;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .toggle-mode {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .dark-mode .toggle-mode {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-mode:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .dark-mode .toggle-mode:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <button class="toggle-mode" id="toggle-mode">☀️</button>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>DesignGen</h2>
+                <p>Log in to your account</p>
+            </div>
+
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Log In</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="/register">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const toggleModeBtn = document.getElementById('toggle-mode');
+        const body = document.body;
+        
+        // Check if dark mode preference exists in localStorage
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        body.classList.toggle('dark-mode', isDarkMode);
+        toggleModeBtn.textContent = isDarkMode ? '☀️' : '🌙';
+        
+        toggleModeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            toggleModeBtn.textContent = isDark ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+</html>

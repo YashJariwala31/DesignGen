@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Designs - DesignGen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --bg: linear-gradient(135deg, #c3ecf5, #e2d1f9);
+      --sidebar-bg: rgba(255, 255, 255, 0.25);
+      --text: #333333;
+      --text-muted: #666666;
+      --border: rgba(255,255,255,0.3);
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-header-bg: rgba(108, 99, 255, 0.1);
+      --modal-bg: rgba(255, 255, 255, 0.95);
+      --radius: 16px;
+      --transition: 0.3s ease;
+      --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.15);
+      --shadow-strong: 0 12px 45px rgba(0,0,0,0.2);
+    }
+
+    .dark-mode {
+      --primary: #8b81ff;
+      --bg: linear-gradient(135deg, #1a1a2e, #16213e);
+      --sidebar-bg: rgba(26, 26, 46, 0.7);
+      --text: #e6e6e6;
+      --text-muted: #a0a0a0;
+      --border: rgba(255,255,255,0.1);
+      --card-bg: rgba(40, 44, 52, 0.85);
+      --card-header-bg: rgba(108, 99, 255, 0.2);
+      --modal-bg: rgba(32, 34, 37, 0.95);
+      --shadow-light: 0 4px 15px rgba(0,0,0,0.2);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.25);
+      --shadow-strong: 0 12px 45px rgba(0,0,0,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.5s ease;
+    }
+
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      padding: 30px 20px;
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-light);
+      backdrop-filter: blur(14px);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      transition: background 0.5s ease, border-color 0.5s ease;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 40px;
+      color: var(--primary);
+    }
+
+    .sidebar a {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-light);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 40px;
+      overflow-y: auto;
+      margin-left: 240px;
+    }
+
+    .header {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: var(--text);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .export-options {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    
+    .export-btn {
+      background-color: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .export-btn:hover {
+      background-color: #574b90;
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+    }
+
+    .designs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .design-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-light);
+      transition: var(--transition), background-color 0.5s ease;
+    }
+
+    .design-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .design-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .design-info {
+      padding: 16px;
+    }
+
+    .design-title {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      transition: color 0.5s ease;
+    }
+
+    .design-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.5s ease;
+    }
+
+    .design-actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #574b90;
+      box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(108, 99, 255, 0.1);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(108, 99, 255, 0.1);
+      color: var(--primary);
+    }
+
+    .btn-icon:hover {
+      background-color: rgba(108, 99, 255, 0.2);
+    }
+
+    .modal-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-bg.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background-color: var(--modal-bg);
+      padding: 30px;
+      border-radius: var(--radius);
+      max-width: 450px;
+      width: 100%;
+      box-shadow: var(--shadow-strong);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s ease, background-color 0.5s ease;
+    }
+
+    .modal-bg.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      transition: color 0.5s ease;
+    }
+
+    .modal-body {
+      margin-bottom: 25px;
+      color: var(--text-muted);
+      transition: color 0.5s ease;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .close-modal:hover {
+      color: var(--text);
+    }
+
+    .btn-cancel {
+      background-color: #e0e0e0;
+      color: #505050;
+    }
+
+    .btn-cancel:hover {
+      background-color: #d0d0d0;
+    }
+    
+    .btn-confirm {
+      background-color: #ff6b6b;
+      color: white;
+    }
+    
+    .btn-confirm:hover {
+      background-color: #ff5252;
+      box-shadow: 0 2px 10px rgba(255, 82, 82, 0.3);
+    }
+
+    .no-designs {
+      text-align: center;
+      padding: 50px;
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+        position: relative;
+        height: auto;
+      }
+
+      .sidebar h2 {
+        margin-bottom: 20px;
+      }
+
+      .main {
+        padding: 20px;
+        margin-left: 0;
+      }
+
+      .designs-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+      }
+    }
+
+    /* View modal specific styles */
+    .view-modal-content {
+      max-width: 90%;
+      max-height: 90vh;
+      width: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .view-modal-header {
+      margin-bottom: 15px;
+    }
+    
+    .view-modal-image-container {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    #view-modal-image {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-medium);
+    }
+    
+    .view-modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    /* Make design images clickable with cursor */
+    .design-image {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .design-image:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="{% if settings and settings.dark_mode %}dark-mode{% endif %}">
+  <div class="dashboard">
+    <div class="sidebar">
+      <h2>DesignGen</h2>
+      <a href="/">Dashboard</a>
+      <a href="/my-designs" class="active">My Designs</a>
+      <a href="/profile">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+      <div class="header">My Designs</div>
+
+      {% if designs|length > 0 %}
+      <div class="export-options">
+        <a href="/export-designs/zip" class="export-btn">Export All Designs</a>
+      </div>
+      
+      <div class="designs-grid">
+        {% for design in designs %}
+        <div class="design-card" data-id="{{ design._id }}">
+          <img src="data:image/jpeg;base64,{{ design.image_data }}" alt="{{ design.room_type }} - {{ design.theme }}" class="design-image">
+          <div class="design-info">
+            <div class="design-title">{{ design.room_type|title }} - {{ design.theme|title }}</div>
+            <div class="design-meta">
+              <span>{{ design.created_at.strftime('%b %d, %Y') }}</span>
+            </div>
+            <div class="design-actions">
+              <a href="/download-design/{{ design._id }}/jpeg" class="btn btn-primary">Download</a>
+              <button class="btn btn-outline delete-design">Delete</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="no-designs">
+        <h3>No designs yet</h3>
+        <p>Go to Dashboard to create your first interior design</p>
+        <a href="/" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Create Design</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-bg" id="delete-modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <div class="modal-header">Delete Design</div>
+      <div class="modal-body">
+        Are you sure you want to delete this design? This action cannot be undone.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" id="cancel-delete">Cancel</button>
+        <button class="btn btn-confirm" id="confirm-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Design Modal -->
+  <div class="modal-bg" id="view-modal">
+    <div class="modal-content view-modal-content">
+      <button class="close-modal" id="close-view-modal">&times;</button>
+      <div class="modal-header view-modal-header">
+        <span id="view-design-title"></span>
+      </div>
+      <div class="view-modal-image-container">
+        <img src="" alt="Design View" id="view-modal-image">
+      </div>
+      <div class="view-modal-actions">
+        <a href="#" class="btn btn-primary" id="view-download-btn">Download</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Delete Design Functionality
+    let designToDelete = null;
+    const deleteModal = document.getElementById('delete-modal');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const cancelDeleteBtn = document.getElementById('cancel-delete');
+    const confirmDeleteBtn = document.getElementById('confirm-delete');
+    const deleteButtons = document.querySelectorAll('.delete-design');
+
+    // Open modal when delete button is clicked
+    deleteButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const designCard = this.closest('.design-card');
+        designToDelete = designCard.getAttribute('data-id');
+        deleteModal.classList.add('active');
+      });
+    });
+
+    // Close modal functions
+    function closeModal() {
+      deleteModal.classList.remove('active');
+      designToDelete = null;
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelDeleteBtn.addEventListener('click', closeModal);
+
+    // View Design Functionality
+    const viewModal = document.getElementById('view-modal');
+    const viewModalImage = document.getElementById('view-modal-image');
+    const viewDesignTitle = document.getElementById('view-design-title');
+    const viewDownloadBtn = document.getElementById('view-download-btn');
+    const closeViewModalBtn = document.getElementById('close-view-modal');
+    const designImages = document.querySelectorAll('.design-image');
+
+    // Open view modal when design image is clicked
+    designImages.forEach(img => {
+      img.addEventListener('click', function() {
+        const designCard = this.closest('.design-card');
+        const designId = designCard.getAttribute('data-id');
+        const designTitle = designCard.querySelector('.design-title').textContent;
+        
+        // Set modal content
+        viewModalImage.src = this.src;
+        viewDesignTitle.textContent = designTitle;
+        viewDownloadBtn.href = `/download-design/${designId}/jpeg`;
+        
+        // Show modal
+        viewModal.classList.add('active');
+      });
+    });
+
+    // Close view modal
+    closeViewModalBtn.addEventListener('click', function() {
+      viewModal.classList.remove('active');
+    });
+
+    // Close view modal on background click
+    viewModal.addEventListener('click', function(e) {
+      if (e.target === viewModal) {
+        viewModal.classList.remove('active');
+      }
+    });
+
+    // Handle delete confirmation
+    confirmDeleteBtn.addEventListener('click', function() {
+      if (designToDelete) {
+        fetch(`/delete-design/${designToDelete}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            // Remove the design card from the UI
+            const designCard = document.querySelector(`.design-card[data-id="${designToDelete}"]`);
+            designCard.remove();
+            
+            // If no designs left, show the empty state
+            const remainingDesigns = document.querySelectorAll('.design-card');
+            if (remainingDesigns.length === 0) {
+              const designsGrid = document.querySelector('.designs-grid');
+              designsGrid.innerHTML = `
+                <div class="no-designs">
+                  <h3>No designs yet</h3>
+                  <p>Go to Dashboard to create your first interior design</p>
+                  <a href="/" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Create Design</a>
+                </div>
+              `;
+            }
+          } else {
+            alert('Error deleting design. Please try again.');
+          }
+          closeModal();
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Error deleting design. Please try again.');
+          closeModal();
+        });
+      }
+    });
+  </script>
+</body>
+</html> 

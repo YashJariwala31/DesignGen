@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings - DesignGen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --bg: linear-gradient(135deg, #c3ecf5, #e2d1f9);
+      --sidebar-bg: rgba(255, 255, 255, 0.25);
+      --text: #333333;
+      --text-muted: #666666;
+      --border: rgba(255,255,255,0.3);
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-header-bg: rgba(108, 99, 255, 0.1);
+      --radius: 16px;
+      --transition: 0.3s ease;
+      --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.15);
+      --shadow-strong: 0 12px 45px rgba(0,0,0,0.2);
+    }
+
+    .dark-mode {
+      --primary: #8b81ff;
+      --bg: linear-gradient(135deg, #1a1a2e, #16213e);
+      --sidebar-bg: rgba(26, 26, 46, 0.7);
+      --text: #e6e6e6;
+      --text-muted: #a0a0a0;
+      --border: rgba(255,255,255,0.1);
+      --card-bg: rgba(40, 44, 52, 0.85);
+      --card-header-bg: rgba(108, 99, 255, 0.2);
+      --shadow-light: 0 4px 15px rgba(0,0,0,0.2);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.25);
+      --shadow-strong: 0 12px 45px rgba(0,0,0,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.5s ease;
+    }
+
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      padding: 30px 20px;
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-light);
+      backdrop-filter: blur(14px);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      transition: background 0.5s ease, border-color 0.5s ease;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 40px;
+      color: var(--primary);
+    }
+
+    .sidebar a {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-light);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 40px;
+      overflow-y: auto;
+      margin-left: 240px;
+    }
+
+    .header {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: var(--text);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .settings-container {
+      max-width: 800px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-light);
+      transition: var(--transition), background-color 0.5s ease;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-medium);
+    }
+
+    .card-header {
+      background-color: var(--card-header-bg);
+      padding: 15px 20px;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 18px;
+      border-bottom: 1px solid rgba(108, 99, 255, 0.2);
+      transition: background-color 0.5s ease;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.5s ease;
+    }
+
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+    }
+
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+      margin-right: 15px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:focus + .slider {
+      box-shadow: 0 0 1px var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: var(--radius);
+      font-size: 15px;
+      transition: var(--transition);
+      background-color: white;
+      color: #333;
+    }
+
+    .dark-mode select {
+      background-color: #2c2c3a;
+      color: #e6e6e6;
+      border-color: #3a3a4a;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+    }
+
+    .btn-save {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 20px;
+    }
+
+    .btn-save:hover {
+      background-color: #574b90;
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+    }
+
+    .option-label {
+      font-weight: 500;
+    }
+
+    .option-description {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      transition: color 0.5s ease;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        height: auto;
+      }
+
+      .main {
+        padding: 20px;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body class="{% if settings.dark_mode %}dark-mode{% endif %}">
+  <div class="dashboard">
+    <div class="sidebar">
+      <h2>DesignGen</h2>
+      <a href="/">Dashboard</a>
+      <a href="/my-designs">My Designs</a>
+      <a href="/profile">Profile</a>
+      <a href="/settings" class="active">Settings</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+      <div class="header">Settings</div>
+
+      <div class="settings-container">
+        <!-- App Settings Card -->
+        <div class="card">
+          <div class="card-header">Application Settings</div>
+          <div class="card-body">
+            <form id="settings-form" action="/update-settings" method="POST">
+              <div class="form-group">
+                <div class="toggle-wrapper">
+                  <label class="toggle">
+                    <input type="checkbox" name="dark_mode" id="dark-mode-toggle" {% if settings.dark_mode %}checked{% endif %}>
+                    <span class="slider"></span>
+                  </label>
+                  <div>
+                    <div class="option-label">Dark Mode</div>
+                    <div class="option-description">Enable dark mode for lower light environments</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="toggle-wrapper">
+                  <label class="toggle">
+                    <input type="checkbox" name="auto_save" {% if settings.auto_save %}checked{% endif %}>
+                    <span class="slider"></span>
+                  </label>
+                  <div>
+                    <div class="option-label">Auto-Save Designs</div>
+                    <div class="option-description">Automatically save all generated designs</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="image_quality">Image Generation Quality</label>
+                <select id="image_quality" name="image_quality">
+                  <option value="low" {% if settings.image_quality == 'low' %}selected{% endif %}>Low (Faster)</option>
+                  <option value="medium" {% if settings.image_quality == 'medium' %}selected{% endif %}>Medium</option>
+                  <option value="high" {% if settings.image_quality == 'high' %}selected{% endif %}>High (Slower)</option>
+                </select>
+                <div class="option-description">Higher quality generates better results but takes longer</div>
+              </div>
+
+              <div class="form-group">
+                <label for="language">Language</label>
+                <select id="language" name="language">
+                  <option value="en" {% if settings.language == 'en' %}selected{% endif %}>English</option>
+                  <option value="es" {% if settings.language == 'es' %}selected{% endif %}>Español</option>
+                  <option value="fr" {% if settings.language == 'fr' %}selected{% endif %}>Français</option>
+                  <option value="de" {% if settings.language == 'de' %}selected{% endif %}>Deutsch</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-save">Save Settings</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Apply dark mode preview on toggle
+    document.getElementById('dark-mode-toggle').addEventListener('change', function() {
+      document.body.classList.toggle('dark-mode', this.checked);
+    });
+  </script>
+</body>
+</html> 
