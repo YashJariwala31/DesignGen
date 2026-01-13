@@ -42,8 +42,14 @@ pipe.to("cpu")
 
 # Initialize CLIP model for image classification
 print("Loading CLIP model for image validation...")
-clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
-clip_processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+clip_model = CLIPModel.from_pretrained(
+    "openai/clip-vit-base-patch32",
+    use_safetensors=True
+)
+clip_processor = CLIPProcessor.from_pretrained(
+    "openai/clip-vit-base-patch32"
+)
+
 clip_model.to("cpu")
 
 def resize_image(image, max_size=384):
